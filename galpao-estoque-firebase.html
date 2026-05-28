@@ -763,6 +763,48 @@
   .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
   .dash-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px; }
 
+  /* FOTO DO PRODUTO */
+  .product-thumb { width:44px;height:44px;border-radius:6px;object-fit:cover;border:1px solid var(--border2);background:var(--bg3);display:block;flex-shrink:0; }
+  .product-thumb-ph { width:44px;height:44px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--text3);flex-shrink:0;font-size:18px; }
+  .product-img-lg { width:100%;max-height:200px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);margin-bottom:12px; }
+  .img-upload-wrap { border:2px dashed var(--border2);border-radius:6px;padding:18px;text-align:center;cursor:pointer;transition:border-color 0.15s;position:relative;background:var(--bg3); }
+  .img-upload-wrap:hover { border-color:var(--accent);background:var(--accent-dim); }
+  .img-upload-wrap input[type=file] { position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%; }
+  .img-preview-wrap { position:relative;display:inline-block; }
+  .img-preview-wrap img { width:100%;max-height:160px;object-fit:cover;border-radius:6px;border:1px solid var(--border2); }
+  .img-remove-btn { position:absolute;top:6px;right:6px;background:var(--danger);color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1; }
+
+  /* PRODUTO SEARCH AUTOCOMPLETE */
+  .prod-search-wrap { position:relative; }
+  .prod-search-dropdown { position:absolute;top:100%;left:0;right:0;background:var(--card2);border:1px solid var(--border2);border-radius:4px;z-index:9999;max-height:220px;overflow-y:auto;margin-top:2px;display:none; }
+  .prod-search-dropdown.open { display:block; }
+  .prod-search-item { padding:9px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--border); }
+  .prod-search-item:last-child { border-bottom:none; }
+  .prod-search-item:hover, .prod-search-item.selected { background:var(--accent-dim); }
+  .prod-search-item .prod-id-chip { font-family:var(--mono);font-size:10px;color:var(--accent);background:var(--bg3);border:1px solid var(--border2);padding:1px 5px;border-radius:3px;margin-right:6px; }
+
+  /* ALERT ACCORDION */
+  .alert-acc { background:var(--card);border:1px solid var(--border2);border-radius:8px;margin-bottom:10px;overflow:hidden; }
+  .alert-acc-hdr { display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none;transition:background 0.1s; }
+  .alert-acc-hdr:hover { background:var(--card2); }
+  .alert-acc-hdr .chev { margin-left:auto;transition:transform 0.2s;color:var(--text3);flex-shrink:0; }
+  .alert-acc.open .chev { transform:rotate(180deg); }
+  .alert-acc-body { display:none;padding:0 18px 16px;border-top:1px solid var(--border); }
+  .alert-acc.open .alert-acc-body { display:block; }
+  .alert-var-row { display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px; }
+  .alert-var-row:last-child { border-bottom:none; }
+
+  /* MOBILE OVERLAY + HAMBURGER */
+  #sidebar-overlay { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:99;backdrop-filter:blur(2px); }
+  #hamburger { display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:6px;border-radius:4px;align-items:center;justify-content:center; }
+
+  /* MOBILE BOTTOM NAV */
+  #mobile-nav { display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:200;padding-bottom:env(safe-area-inset-bottom); }
+  .mob-nav-items { display:flex;justify-content:space-around; }
+  .mob-nav-btn { display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 7px;cursor:pointer;color:var(--text3);font-size:9px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.5px;flex:1;transition:color 0.15s;border:none;background:none;min-width:0; }
+  .mob-nav-btn svg { width:20px;height:20px; }
+  .mob-nav-btn.active { color:var(--accent); }
+
   /* RESPONSIVE */
   @media (max-width: 900px) {
     :root { --sidebar-w: 200px; }
@@ -770,6 +812,43 @@
     .dash-grid { grid-template-columns: 1fr; }
     .form-row.cols-4 { grid-template-columns: 1fr 1fr; }
   }
+
+  @media (max-width: 680px) {
+    :root { --sidebar-w: 260px; }
+    body { overflow-x: hidden; }
+    #sidebar { left: -280px; transition: left 0.25s ease; z-index: 200; box-shadow: 4px 0 20px rgba(0,0,0,0.5); }
+    #sidebar.mob-open { left: 0; }
+    #sidebar-overlay.mob-open { display: block; }
+    #hamburger { display: flex; }
+    #main { margin-left: 0 !important; width: 100%; }
+    .topbar { padding: 0 14px; gap: 8px; }
+    .topbar-right .btn-primary { padding: 7px 10px; font-size: 12px; }
+    .content { padding: 14px 14px 80px; }
+    #mobile-nav { display: block; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-card { padding: 12px 14px; }
+    .stat-value { font-size: 22px; }
+    .stat-label { font-size: 9px; }
+    .dash-grid, .dash-grid-3 { grid-template-columns: 1fr; gap: 10px; }
+    .form-row.cols-2, .form-row.cols-3, .form-row.cols-4 { grid-template-columns: 1fr; }
+    .modal { max-width: 100% !important; width: 100% !important; border-radius: 16px 16px 0 0 !important; max-height: 92vh; }
+    .modal-overlay { align-items: flex-end !important; padding: 0 !important; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .filter-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+    .filter-bar .search-wrap { min-width: unset; }
+    .filter-bar select { width: 100% !important; }
+    .table-wrap { font-size: 12px; }
+    th, td { padding: 8px 10px; white-space: nowrap; }
+    .card { border-radius: 8px; }
+    .card-header { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+    .page-title { font-size: 14px; }
+    #page-movimentacoes > div:first-child { flex-wrap: wrap; gap: 8px; }
+    #page-movimentacoes > div:first-child .btn-lg { flex: 1; min-width: calc(50% - 4px); justify-content: center; font-size: 12px; padding: 9px 8px; }
+    #page-configuracoes > div { grid-template-columns: 1fr !important; }
+    .toast { min-width: unset; width: calc(100vw - 32px); right: 16px !important; }
+    #toast-container { right: 0; left: 0; padding: 0 16px; bottom: 72px; }
+  }
+
 
   /* ID BADGE */
   .id-badge {
@@ -893,10 +972,16 @@
   </div>
 </nav>
 
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
 <!-- MAIN -->
 <div id="main">
   <div class="topbar">
     <div class="topbar-left">
+      <button id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
       <div>
         <div class="page-title" id="page-title">Dashboard</div>
         <div class="page-subtitle" id="page-subtitle">Visão geral do estoque</div>
@@ -1080,6 +1165,7 @@
           <table>
             <thead>
               <tr>
+                <th></th>
                 <th>ID</th>
                 <th>Nome</th>
                 <th>Categoria</th>
@@ -1203,6 +1289,32 @@
 <!-- TOAST -->
 <div id="toast-container"></div>
 
+<!-- MOBILE BOTTOM NAV -->
+<nav id="mobile-nav">
+  <div class="mob-nav-items">
+    <button class="mob-nav-btn active" id="mob-btn-dashboard" onclick="navigate('dashboard');updateMobNav('dashboard')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Início
+    </button>
+    <button class="mob-nav-btn" id="mob-btn-movimentacoes" onclick="navigate('movimentacoes');updateMobNav('movimentacoes')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+      Mov.
+    </button>
+    <button class="mob-nav-btn" id="mob-btn-produtos" onclick="navigate('produtos');updateMobNav('produtos')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      Produtos
+    </button>
+    <button class="mob-nav-btn" id="mob-btn-alertas" onclick="navigate('alertas');updateMobNav('alertas')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      Alertas
+    </button>
+    <button class="mob-nav-btn" id="mob-btn-configuracoes" onclick="navigate('configuracoes');updateMobNav('configuracoes')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+      Config
+    </button>
+  </div>
+</nav>
+
 <!-- MODAL PRODUTO -->
 <div class="modal-overlay" id="modal-produto" style="display:none">
   <div class="modal modal-lg">
@@ -1217,6 +1329,21 @@
     </div>
     <div class="modal-body">
       <input type="hidden" id="prod-edit-id">
+
+      <!-- FOTO DO PRODUTO -->
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Foto do Produto (opcional)</label>
+        <div id="img-upload-area" class="img-upload-wrap">
+          <input type="file" id="prod-foto-input" accept="image/*" onchange="handleProductPhoto(event)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" width="28" height="28" style="color:var(--text3);margin:0 auto 6px;display:block"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <div style="font-size:12px;color:var(--text3)">Clique para escolher uma foto</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:3px">JPG, PNG ou WEBP — máx. 2MB</div>
+        </div>
+        <div id="img-preview-area" style="display:none;margin-top:8px" class="img-preview-wrap">
+          <img id="prod-foto-preview" src="" alt="Foto do produto">
+          <button class="img-remove-btn" onclick="removeProductPhoto()" title="Remover foto">×</button>
+        </div>
+      </div>
 
       <div class="form-row cols-2" style="margin-bottom:16px">
         <div class="form-group" style="margin-bottom:0">
@@ -1260,14 +1387,14 @@
           <div class="tags-input-wrap" id="cores-wrap">
             <input class="tags-input" id="cores-input" placeholder="Digite a cor e pressione Enter">
           </div>
-          <small style="color:var(--text3);font-size:10px;margin-top:4px;display:block">Pressione Enter para adicionar</small>
+          <small style="color:var(--text3);font-size:10px;margin-top:4px;display:block">Enter confirma · foco permanece ativo</small>
         </div>
         <div class="form-group">
           <label>Tamanhos/Idades Disponíveis</label>
           <div class="tags-input-wrap" id="tamanhos-wrap">
             <input class="tags-input" id="tamanhos-input" placeholder="Ex: RN, P, M, G, 1, 2, 3...">
           </div>
-          <small style="color:var(--text3);font-size:10px;margin-top:4px;display:block">Pressione Enter para adicionar</small>
+          <small style="color:var(--text3);font-size:10px;margin-top:4px;display:block">Espaço ou Enter adiciona · foco permanece ativo</small>
         </div>
       </div>
 
@@ -1309,17 +1436,17 @@
     <div class="modal-body">
       <input type="hidden" id="mov-tipo">
 
-      <div class="form-row cols-2" style="margin-bottom:16px">
-        <div class="form-group" style="margin-bottom:0">
-          <label>Produto *</label>
-          <select id="mov-produto" onchange="onMovProdutoChange()">
-            <option value="">Selecione o produto</option>
-          </select>
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Produto * <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0">(busque por nome ou ID)</span></label>
+        <div class="prod-search-wrap">
+          <input type="text" id="mov-prod-search" placeholder="Digite o nome ou ID do produto..." autocomplete="off"
+            oninput="filterMovProdutos()" onfocus="filterMovProdutos()" onblur="setTimeout(()=>closeProdDropdown(),200)"
+            style="padding-right:80px">
+          <span id="mov-produto-id-badge" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--bg3);border:1px solid var(--border2);padding:2px 7px;border-radius:3px;display:none"></span>
+          <div class="prod-search-dropdown" id="mov-prod-dropdown"></div>
         </div>
-        <div class="form-group" style="margin-bottom:0">
-          <label>ID do Produto</label>
-          <input type="text" id="mov-produto-id" readonly="" style="color:var(--accent);font-family:var(--mono)">
-        </div>
+        <input type="hidden" id="mov-produto">
+        <input type="hidden" id="mov-produto-id">
       </div>
 
       <div class="form-row cols-3" style="margin-bottom:16px">
@@ -1362,9 +1489,13 @@
         <textarea id="mov-obs" placeholder="Detalhes adicionais da movimentação..."></textarea>
       </div>
     </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="closeModal(&#39;modal-mov&#39;)">Cancelar</button>
-      <button class="btn btn-primary" id="mov-save-btn" onclick="saveMovimentacao()">Registrar</button>
+    <div class="modal-footer" style="gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="closeModal('modal-mov')">Cancelar</button>
+      <button class="btn btn-ghost" id="mov-continue-btn" onclick="saveMovimentacao(true)" style="border-color:var(--accent);color:var(--accent)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" width="13" height="13"><path d="M12 4v16m8-8H4"/></svg>
+        Registrar e Continuar
+      </button>
+      <button class="btn btn-primary" id="mov-save-btn" onclick="saveMovimentacao(false)">Registrar e Fechar</button>
     </div>
   </div>
 </div>
@@ -1542,18 +1673,32 @@ function idExists(id, excludeId = null) {
 function initTagsInput(inputId, wrapId, tagsArr, placeholder = '') {
   const input = document.getElementById(inputId);
   const wrap = document.getElementById(wrapId);
+  const isTamanho = (inputId === 'tamanhos-input');
   renderTagsInWrap(wrapId, tagsArr, inputId);
+
+  function addTag(val) {
+    val = val.trim();
+    if (val && !tagsArr.includes(val)) {
+      tagsArr.push(val);
+      renderTagsInWrap(wrapId, tagsArr, inputId);
+      if (inputId === 'cores-input' || inputId === 'tamanhos-input') updateGrade();
+    }
+    input.value = '';
+    // Refoca automaticamente para continuar digitando
+    setTimeout(() => { const el = document.getElementById(inputId); if (el) el.focus(); }, 10);
+  }
+
   input.onkeydown = (e) => {
+    // Tamanhos: espaço OU Enter adiciona a tag
+    if (isTamanho && e.key === ' ') {
+      e.preventDefault();
+      addTag(input.value);
+      return;
+    }
     if (e.key === 'Enter' || e.key === ',') {
       e.preventDefault();
-      const val = input.value.trim();
-      if (val && !tagsArr.includes(val)) {
-        tagsArr.push(val);
-        renderTagsInWrap(wrapId, tagsArr, inputId);
-        input.value = '';
-        if (inputId === 'cores-input' || inputId === 'tamanhos-input') updateGrade();
-      }
-      input.value = '';
+      addTag(input.value);
+      return;
     }
     if (e.key === 'Backspace' && !input.value && tagsArr.length > 0) {
       tagsArr.pop();
@@ -1664,6 +1809,12 @@ function openAddProduct() {
   initTagsInput('tamanhos-input', 'tamanhos-wrap', tamanhosTags);
   updateGrade();
   updateCatDatalist();
+  // Reset foto
+  _currentPhotoBase64 = null;
+  document.getElementById('prod-foto-preview').src = '';
+  document.getElementById('img-preview-area').style.display = 'none';
+  document.getElementById('img-upload-area').style.display = 'block';
+  document.getElementById('prod-foto-input').value = '';
   document.getElementById('modal-produto').style.display = 'flex';
 }
 
@@ -1698,6 +1849,17 @@ function openEditProduct(id) {
     }
   }, 50);
   updateCatDatalist();
+  // Load existing photo
+  _currentPhotoBase64 = p.foto || null;
+  if (p.foto) {
+    document.getElementById('prod-foto-preview').src = p.foto;
+    document.getElementById('img-preview-area').style.display = 'block';
+    document.getElementById('img-upload-area').style.display = 'none';
+  } else {
+    document.getElementById('prod-foto-preview').src = '';
+    document.getElementById('img-preview-area').style.display = 'none';
+    document.getElementById('img-upload-area').style.display = 'block';
+  }
   document.getElementById('modal-produto').style.display = 'flex';
 }
 
@@ -1730,6 +1892,7 @@ function saveProduct() {
     tamanhos: tamanhosTags,
     grade,
     totalPecas,
+    foto: _currentPhotoBase64 || null,
     criadoEm: editId ? undefined : new Date().toISOString()
   };
 
@@ -1794,7 +1957,7 @@ const movLabels = {
   devolucao: { label: 'Devolução Loja', color: 'var(--purple)', bg: 'var(--purple-dim)', destLabel: 'Loja de Origem' }
 };
 
-function openMovModal(tipo) {
+function openMovModal(tipo, keepProduct = false) {
   document.getElementById('mov-tipo').value = tipo;
   const info = movLabels[tipo];
   document.getElementById('mov-modal-title').textContent = 'Registrar: ' + info.label;
@@ -1802,32 +1965,102 @@ function openMovModal(tipo) {
   document.getElementById('mov-destino-label').textContent = info.destLabel;
   document.getElementById('mov-stock-info').style.display = 'none';
 
-  const produtos = DB.produtos;
-  const sel = document.getElementById('mov-produto');
-  sel.innerHTML = '<option value="">Selecione o produto</option>';
-  produtos.filter(p => p.status === 'ativo' || p.status === 'pausado').forEach(p => {
-    const o = document.createElement('option');
-    o.value = p.id;
-    o.textContent = `[${p.id}] ${p.nome}`;
-    sel.appendChild(o);
-  });
+  if (!keepProduct) {
+    document.getElementById('mov-produto').value = '';
+    document.getElementById('mov-produto-id').value = '';
+    document.getElementById('mov-prod-search').value = '';
+    document.getElementById('mov-produto-id-badge').style.display = 'none';
+    document.getElementById('mov-cor').innerHTML = '<option value="">Selecione</option>';
+    document.getElementById('mov-tamanho').innerHTML = '<option value="">Selecione</option>';
+    document.getElementById('mov-destino').value = '';
+    document.getElementById('mov-responsavel').value = '';
+    document.getElementById('mov-obs').value = '';
+  } else {
+    // manter produto mas limpar cor/tam/qtd
+    document.getElementById('mov-cor').innerHTML = '<option value="">Selecione</option>';
+    document.getElementById('mov-tamanho').innerHTML = '<option value="">Selecione</option>';
+    // repopular cores e tamanhos se produto selecionado
+    const prodId = document.getElementById('mov-produto').value;
+    if (prodId) {
+      const p = DB.produtos.find(x => x.id === prodId);
+      if (p) {
+        const corSel = document.getElementById('mov-cor');
+        const tamSel = document.getElementById('mov-tamanho');
+        (p.cores || []).forEach(co => { const o = document.createElement('option'); o.value = co; o.textContent = co; corSel.appendChild(o); });
+        (p.tamanhos || []).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; tamSel.appendChild(o); });
+      }
+    }
+  }
 
-  document.getElementById('mov-produto-id').value = '';
-  document.getElementById('mov-cor').innerHTML = '<option value="">Selecione</option>';
-  document.getElementById('mov-tamanho').innerHTML = '<option value="">Selecione</option>';
   document.getElementById('mov-qtd').value = '1';
-  document.getElementById('mov-destino').value = '';
-  document.getElementById('mov-responsavel').value = '';
-  document.getElementById('mov-obs').value = '';
 
+  // Style buttons by type
   const saveBtn = document.getElementById('mov-save-btn');
-  saveBtn.style.background = info.color === 'var(--success)' ? '' : '';
-  if (tipo === 'saida') { saveBtn.className = 'btn btn-danger'; saveBtn.textContent = 'Registrar Saída'; }
-  else if (tipo === 'entrada') { saveBtn.className = 'btn btn-success'; saveBtn.textContent = 'Registrar Entrada'; }
-  else if (tipo === 'ajuste') { saveBtn.className = 'btn btn-warn'; saveBtn.textContent = 'Registrar Ajuste'; }
-  else { saveBtn.className = 'btn btn-primary'; saveBtn.textContent = 'Registrar Devolução'; }
+  const contBtn = document.getElementById('mov-continue-btn');
+  if (tipo === 'saida') {
+    saveBtn.className = 'btn btn-danger'; saveBtn.textContent = 'Registrar e Fechar';
+    contBtn.style.borderColor = 'var(--danger)'; contBtn.style.color = 'var(--danger)';
+  } else if (tipo === 'entrada') {
+    saveBtn.className = 'btn btn-success'; saveBtn.textContent = 'Registrar e Fechar';
+    contBtn.style.borderColor = 'var(--success)'; contBtn.style.color = 'var(--success)';
+  } else if (tipo === 'ajuste') {
+    saveBtn.className = 'btn btn-warn'; saveBtn.textContent = 'Registrar e Fechar';
+    contBtn.style.borderColor = 'var(--warn)'; contBtn.style.color = 'var(--warn)';
+  } else {
+    saveBtn.className = 'btn btn-primary'; saveBtn.textContent = 'Registrar e Fechar';
+    contBtn.style.borderColor = 'var(--accent)'; contBtn.style.color = 'var(--accent)';
+  }
+  // Update continue button text
+  contBtn.innerHTML = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" width="13" height="13"><path d="M12 4v16m8-8H4"/></svg> Registrar e Continuar';
 
   document.getElementById('modal-mov').style.display = 'flex';
+  if (!keepProduct) setTimeout(() => document.getElementById('mov-prod-search').focus(), 100);
+}
+
+function filterMovProdutos() {
+  const q = document.getElementById('mov-prod-search').value.toLowerCase();
+  const dropdown = document.getElementById('mov-prod-dropdown');
+  const produtos = DB.produtos.filter(p => p.status === 'ativo' || p.status === 'pausado');
+  const filtered = q ? produtos.filter(p =>
+    p.nome.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)
+  ) : produtos;
+
+  if (filtered.length === 0) {
+    dropdown.innerHTML = '<div class="prod-search-item" style="color:var(--text3)">Nenhum produto encontrado</div>';
+  } else {
+    dropdown.innerHTML = filtered.slice(0, 8).map(p =>
+      `<div class="prod-search-item" onmousedown="selectMovProduto('${p.id}')">
+        <span class="prod-id-chip">${p.id}</span>${p.nome}
+        <span style="float:right;font-size:10px;color:var(--text3)">${p.categoria}</span>
+      </div>`
+    ).join('');
+  }
+  dropdown.classList.add('open');
+}
+
+function selectMovProduto(id) {
+  const p = DB.produtos.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('mov-produto').value = id;
+  document.getElementById('mov-produto-id').value = id;
+  document.getElementById('mov-prod-search').value = p.nome;
+  const badge = document.getElementById('mov-produto-id-badge');
+  badge.textContent = id;
+  badge.style.display = '';
+  closeProdDropdown();
+  // populate cores/tamanhos
+  const corSel = document.getElementById('mov-cor');
+  const tamSel = document.getElementById('mov-tamanho');
+  corSel.innerHTML = '<option value="">Selecione</option>';
+  tamSel.innerHTML = '<option value="">Selecione</option>';
+  (p.cores || []).forEach(co => { const o = document.createElement('option'); o.value = co; o.textContent = co; corSel.appendChild(o); });
+  (p.tamanhos || []).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; tamSel.appendChild(o); });
+  document.getElementById('mov-stock-info').style.display = 'none';
+}
+
+function closeProdDropdown() {
+  const d = document.getElementById('mov-prod-dropdown');
+  if (d) d.classList.remove('open');
 }
 
 function onMovProdutoChange() {
@@ -1872,7 +2105,7 @@ function updateMovEstoqueInfo() {
   }
 }
 
-function saveMovimentacao() {
+function saveMovimentacao(keepOpen = false) {
   const tipo = document.getElementById('mov-tipo').value;
   const prodId = document.getElementById('mov-produto').value;
   const cor = document.getElementById('mov-cor').value;
@@ -1901,15 +2134,15 @@ function saveMovimentacao() {
       `Estoque disponível de "${p.nome}" (${cor} / ${tam}): ${disponivel} peça(s).\n\nVocê está tentando retirar ${qtd} peça(s). Deseja confirmar mesmo assim e deixar o estoque negativo?`,
       'btn-danger',
       'Forçar Saída',
-      () => _registrarMovimentacao(tipo, p, pIdx, cor, tam, qtd, destino, responsavel, obs, produtos)
+      () => _registrarMovimentacao(tipo, p, pIdx, cor, tam, qtd, destino, responsavel, obs, produtos, keepOpen)
     );
     return;
   }
 
-  _registrarMovimentacao(tipo, p, pIdx, cor, tam, qtd, destino, responsavel, obs, produtos);
+  _registrarMovimentacao(tipo, p, pIdx, cor, tam, qtd, destino, responsavel, obs, produtos, keepOpen);
 }
 
-function _registrarMovimentacao(tipo, p, pIdx, cor, tam, qtd, destino, responsavel, obs, produtos) {
+function _registrarMovimentacao(tipo, p, pIdx, cor, tam, qtd, destino, responsavel, obs, produtos, keepOpen = false) {
   if (!produtos[pIdx].grade[cor]) produtos[pIdx].grade[cor] = {};
   const atual = produtos[pIdx].grade[cor][tam] ?? 0;
 
@@ -1944,7 +2177,14 @@ function _registrarMovimentacao(tipo, p, pIdx, cor, tam, qtd, destino, responsav
 
   const labels = { entrada: 'Entrada registrada', saida: 'Saída registrada', ajuste: 'Ajuste realizado', devolucao: 'Devolução registrada' };
   toast(labels[tipo] + ' com sucesso', 'success');
-  closeModal('modal-mov');
+
+  if (keepOpen) {
+    // Manter modal aberto, preservar produto/destino/responsável, limpar cor/tam/qtd
+    openMovModal(tipo, true);
+    toast('✓ Registrado! Continue adicionando variações.', 'info');
+  } else {
+    closeModal('modal-mov');
+  }
   if (currentPage === 'movimentacoes') renderMovimentacoes();
   if (currentPage === 'dashboard') renderDashboard();
   if (currentPage === 'historico') renderHistorico();
@@ -2159,15 +2399,18 @@ function renderProdutos() {
     const total = getTotalPecasProd(p);
     const statusBadge = { ativo: 'badge-active', pausado: 'badge-paused', esgotado: 'badge-empty' };
     const statusLabel = { ativo: 'Ativo', pausado: 'Pausado', esgotado: 'Esgotado' };
-    const totalCls = total === 0 ? 'text-danger' : total <= estoqueMin ? 'text-warn' : 'text-success';
+    const thumb = p.foto
+      ? `<img src="${p.foto}" class="product-thumb" alt="">`
+      : `<div class="product-thumb-ph">📦</div>`;
     return `
       <tr>
+        <td style="padding:6px 10px;width:52px">${thumb}</td>
         <td><span class="id-badge">${p.id}</span></td>
         <td style="font-weight:500;max-width:200px">${p.nome}</td>
         <td><span class="cat-chip">${p.categoria}</span></td>
         <td style="color:var(--text2);font-size:12px;max-width:150px">${(p.cores || []).join(', ') || '—'}</td>
         <td style="color:var(--text2);font-size:12px;font-family:var(--mono)">${(p.tamanhos || []).join(', ') || '—'}</td>
-        <td class="mono font-weight:700;${totalCls}" style="font-weight:700;color:${total === 0 ? 'var(--danger)' : total <= estoqueMin ? 'var(--warn)' : 'var(--success)'}">${total} pç</td>
+        <td class="mono" style="font-weight:700;color:${total === 0 ? 'var(--danger)' : total <= estoqueMin ? 'var(--warn)' : 'var(--success)'}">${total} pç</td>
         <td><span class="badge ${statusBadge[p.status] || 'badge-info'}">${statusLabel[p.status] || p.status}</span></td>
         <td>
           <div style="display:flex;gap:5px">
@@ -2300,70 +2543,124 @@ function renderAlertas() {
   const zerados = produtos.filter(p => getTotalPecasProd(p) === 0);
   const baixos = produtos.filter(p => { const t = getTotalPecasProd(p); return t > 0 && t <= estoqueMin; });
 
-  const variacoesZeradas = [];
+  // Agrupar variações zeradas por produto
+  const varPorProduto = {};
   produtos.forEach(p => {
     (p.cores || []).forEach(cor => {
       (p.tamanhos || []).forEach(tam => {
         const qty = p.grade?.[cor]?.[tam] ?? 0;
-        if (qty === 0) variacoesZeradas.push({ produto: p.nome, id: p.id, cor, tam });
+        if (qty === 0) {
+          if (!varPorProduto[p.id]) varPorProduto[p.id] = { nome: p.nome, id: p.id, cat: p.categoria, vars: [] };
+          varPorProduto[p.id].vars.push({ cor, tam });
+        }
       });
     });
   });
+  const varGrupos = Object.values(varPorProduto);
+  const totalVars = varGrupos.reduce((s, g) => s + g.vars.length, 0);
 
-  let html = '';
-
-  if (zerados.length === 0 && baixos.length === 0 && variacoesZeradas.length === 0) {
-    html = `<div class="empty" style="padding:80px"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><h3>Nenhum alerta</h3><p>Todos os produtos estão com estoque adequado</p></div>`;
-    el.innerHTML = html;
+  if (zerados.length === 0 && baixos.length === 0 && varGrupos.length === 0) {
+    el.innerHTML = `<div class="empty" style="padding:80px"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><h3>Nenhum alerta</h3><p>Todos os produtos estão com estoque adequado</p></div>`;
     return;
   }
 
+  let html = '';
+
+  // ---- PRODUTOS ZERADOS ----
   if (zerados.length > 0) {
-    html += `<div class="card" style="margin-bottom:16px">
-      <div class="card-header"><span class="card-title" style="color:var(--danger)">🔴 Produtos Zerados (${zerados.length})</span></div>
-      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Status</th><th>Ação</th></tr></thead><tbody>
-      ${zerados.map(p => `<tr>
-        <td><span class="id-badge">${p.id}</span></td>
-        <td style="font-weight:500">${p.nome}</td>
-        <td><span class="cat-chip">${p.categoria}</span></td>
-        <td><span class="badge badge-empty">Zerado</span></td>
-        <td><button class="btn btn-success btn-sm" onclick="openMovModal('entrada')">Registrar Entrada</button></td>
-      </tr>`).join('')}
-      </tbody></table></div></div>`;
+    html += `<div style="font-size:11px;font-family:var(--mono);color:var(--danger);text-transform:uppercase;letter-spacing:1.5px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)">🔴 Produtos Zerados — ${zerados.length}</div>`;
+    zerados.forEach((p, i) => {
+      const vars = varPorProduto[p.id]?.vars || [];
+      const hasDetail = vars.length > 0;
+      html += `<div class="alert-acc" id="acc-z-${i}">
+        <div class="alert-acc-hdr" onclick="toggleAcc('acc-z-${i}')">
+          <span style="background:var(--danger-dim);border:1px solid var(--danger);width:8px;height:8px;border-radius:50%;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:13px">${p.nome}</div>
+            <div style="font-size:11px;color:var(--text3);font-family:var(--mono)">${p.id} · ${p.categoria} · <span style="color:var(--danger)">0 peças</span></div>
+          </div>
+          <button class="btn btn-success btn-sm" onclick="event.stopPropagation();openMovModal('entrada')" style="flex-shrink:0">+ Entrada</button>
+          ${hasDetail ? `<svg class="chev" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" width="16" height="16"><path d="M19 9l-7 7-7-7"/></svg>` : ''}
+        </div>
+        ${hasDetail ? `<div class="alert-acc-body">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;padding-top:10px">Variações zeradas (${vars.length}):</div>
+          ${vars.map(v => `<div class="alert-var-row">
+            <span style="color:var(--text3)">▸</span>
+            <span style="font-family:var(--mono);font-size:11px;background:var(--bg3);border:1px solid var(--border);padding:1px 6px;border-radius:3px">${v.cor}</span>
+            <span style="font-family:var(--mono);font-size:11px">${v.tam}</span>
+            <span style="margin-left:auto;color:var(--danger);font-family:var(--mono);font-weight:700">0 pç</span>
+          </div>`).join('')}
+        </div>` : ''}
+      </div>`;
+    });
+    html += '<div style="margin-bottom:20px"></div>';
   }
 
+  // ---- ESTOQUE BAIXO ----
   if (baixos.length > 0) {
-    html += `<div class="card" style="margin-bottom:16px">
-      <div class="card-header"><span class="card-title" style="color:var(--warn)">⚠ Estoque Baixo (${baixos.length})</span></div>
-      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Total Peças</th><th>Ação</th></tr></thead><tbody>
-      ${baixos.map(p => {
-        const t = getTotalPecasProd(p);
-        return `<tr>
-          <td><span class="id-badge">${p.id}</span></td>
-          <td style="font-weight:500">${p.nome}</td>
-          <td><span class="cat-chip">${p.categoria}</span></td>
-          <td class="mono text-warn" style="font-weight:700">${t} pç</td>
-          <td><button class="btn btn-success btn-sm" onclick="openMovModal('entrada')">Registrar Entrada</button></td>
-        </tr>`;
-      }).join('')}
-      </tbody></table></div></div>`;
+    html += `<div style="font-size:11px;font-family:var(--mono);color:var(--warn);text-transform:uppercase;letter-spacing:1.5px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)">⚠ Estoque Baixo — ${baixos.length}</div>`;
+    baixos.forEach((p, i) => {
+      const total = getTotalPecasProd(p);
+      const vars = varPorProduto[p.id]?.vars || [];
+      html += `<div class="alert-acc" id="acc-b-${i}">
+        <div class="alert-acc-hdr" onclick="toggleAcc('acc-b-${i}')">
+          <span style="background:var(--warn-dim);border:1px solid var(--warn);width:8px;height:8px;border-radius:50%;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:13px">${p.nome}</div>
+            <div style="font-size:11px;color:var(--text3);font-family:var(--mono)">${p.id} · ${p.categoria} · <span style="color:var(--warn)">${total} peças</span></div>
+          </div>
+          <button class="btn btn-success btn-sm" onclick="event.stopPropagation();openMovModal('entrada')" style="flex-shrink:0">+ Entrada</button>
+          ${vars.length > 0 ? `<svg class="chev" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" width="16" height="16"><path d="M19 9l-7 7-7-7"/></svg>` : ''}
+        </div>
+        ${vars.length > 0 ? `<div class="alert-acc-body">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;padding-top:10px">Variações zeradas dentro deste produto (${vars.length}):</div>
+          ${vars.map(v => `<div class="alert-var-row">
+            <span style="color:var(--text3)">▸</span>
+            <span style="font-family:var(--mono);font-size:11px;background:var(--bg3);border:1px solid var(--border);padding:1px 6px;border-radius:3px">${v.cor}</span>
+            <span style="font-family:var(--mono);font-size:11px">${v.tam}</span>
+            <span style="margin-left:auto;color:var(--danger);font-family:var(--mono);font-weight:700">0 pç</span>
+          </div>`).join('')}
+        </div>` : ''}
+      </div>`;
+    });
+    html += '<div style="margin-bottom:20px"></div>';
   }
 
-  if (variacoesZeradas.length > 0) {
-    html += `<div class="card">
-      <div class="card-header"><span class="card-title" style="color:var(--text2)">Variações Zeradas (${variacoesZeradas.length})</span></div>
-      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Produto</th><th>Cor</th><th>Tamanho</th><th>Qtd</th></tr></thead><tbody>
-      ${variacoesZeradas.slice(0, 50).map(v => `<tr>
-        <td><span class="id-badge">${v.id}</span></td>
-        <td>${v.produto}</td>
-        <td>${v.cor}</td>
-        <td class="mono">${v.tam}</td>
-        <td class="mono text-danger" style="font-weight:700">0</td>
-      </tr>`).join('')}
-      </tbody></table></div></div>`;
+  // ---- VARIAÇÕES ZERADAS (produtos não zerados totalmente) ----
+  const varGruposFiltrados = varGrupos.filter(g =>
+    !zerados.find(z => z.id === g.id) && !baixos.find(b => b.id === g.id)
+  );
+  if (varGruposFiltrados.length > 0) {
+    html += `<div style="font-size:11px;font-family:var(--mono);color:var(--text2);text-transform:uppercase;letter-spacing:1.5px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)">Variações Zeradas — ${varGruposFiltrados.reduce((s,g)=>s+g.vars.length,0)} variações em ${varGruposFiltrados.length} produtos</div>`;
+    varGruposFiltrados.forEach((g, i) => {
+      html += `<div class="alert-acc" id="acc-v-${i}">
+        <div class="alert-acc-hdr" onclick="toggleAcc('acc-v-${i}')">
+          <span style="background:var(--bg3);border:1px solid var(--border2);width:8px;height:8px;border-radius:50%;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:13px">${g.nome}</div>
+            <div style="font-size:11px;color:var(--text3);font-family:var(--mono)">${g.id} · ${g.cat} · <span style="color:var(--text2)">${g.vars.length} variação(ões) zerada(s)</span></div>
+          </div>
+          <svg class="chev" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" width="16" height="16"><path d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <div class="alert-acc-body">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;padding-top:10px">Variações zeradas (${g.vars.length}):</div>
+          ${g.vars.map(v => `<div class="alert-var-row">
+            <span style="color:var(--text3)">▸</span>
+            <span style="font-family:var(--mono);font-size:11px;background:var(--bg3);border:1px solid var(--border);padding:1px 6px;border-radius:3px">${v.cor}</span>
+            <span style="font-family:var(--mono);font-size:11px">${v.tam}</span>
+            <span style="margin-left:auto;color:var(--danger);font-family:var(--mono);font-weight:700">0 pç</span>
+          </div>`).join('')}
+        </div>
+      </div>`;
+    });
   }
 
   el.innerHTML = html;
+}
+
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
 }
 
 // ============================================================
@@ -2643,9 +2940,70 @@ async function loadFromFirebase() {
 
 
 // ============================================================
+// SIDEBAR MOBILE
+// ============================================================
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('mob-open');
+  document.getElementById('sidebar-overlay').classList.toggle('mob-open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('mob-open');
+  document.getElementById('sidebar-overlay').classList.remove('mob-open');
+}
+
+// Fechar sidebar ao navegar no mobile
+const _origNavigate = navigate;
+
+// ============================================================
+// MOBILE NAV SYNC
+// ============================================================
+function updateMobNav(page) {
+  document.querySelectorAll('.mob-nav-btn').forEach(b => {
+    b.classList.toggle('active', b.id === 'mob-btn-' + page);
+  });
+  closeSidebar();
+}
+
+// ============================================================
+// FOTO DO PRODUTO
+// ============================================================
+let _currentPhotoBase64 = null;
+
+function handleProductPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { toast('Imagem muito grande. Máximo 2MB.', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    _currentPhotoBase64 = e.target.result;
+    document.getElementById('prod-foto-preview').src = _currentPhotoBase64;
+    document.getElementById('img-preview-area').style.display = 'block';
+    document.getElementById('img-upload-area').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeProductPhoto() {
+  _currentPhotoBase64 = null;
+  document.getElementById('prod-foto-preview').src = '';
+  document.getElementById('img-preview-area').style.display = 'none';
+  document.getElementById('img-upload-area').style.display = 'block';
+  document.getElementById('prod-foto-input').value = '';
+}
+
+// ============================================================
 // EXPÕE FUNÇÕES E VARIÁVEIS GLOBALMENTE (necessário para type=module)
 // ============================================================
 window.navigate = navigate;
+window.toggleSidebar = toggleSidebar;
+window.closeSidebar = closeSidebar;
+window.updateMobNav = updateMobNav;
+window.handleProductPhoto = handleProductPhoto;
+window.removeProductPhoto = removeProductPhoto;
+window.filterMovProdutos = filterMovProdutos;
+window.selectMovProduto = selectMovProduto;
+window.closeProdDropdown = closeProdDropdown;
+window.toggleAcc = toggleAcc;
 window.generateNextId = generateNextId;
 window.idExists = idExists;
 window.initTagsInput = initTagsInput;
