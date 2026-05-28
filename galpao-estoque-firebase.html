@@ -926,6 +926,88 @@
 
   /* TOOLTIP */
   [title] { cursor: help; }
+
+/* LOGIN SCREEN */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(0px);
+}
+.login-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.login-card h2 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.login-card .logo-mark {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+.login-card .login-error {
+  color: var(--danger);
+  font-size: 12px;
+  margin-top: 12px;
+  text-align: center;
+  display: none;
+}
+.login-card input {
+  margin-bottom: 16px;
+}
+.login-card .btn-login {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}
+.logged-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg3);
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-family: var(--mono);
+}
+.logged-user button {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: var(--mono);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.logged-user button:hover {
+  background: var(--danger-dim);
+}
+
+/* CORREÇÃO: esconder barra mobile no computador */
+#mobile-nav {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  #mobile-nav {
+    display: block !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -972,6 +1054,22 @@
   </div>
 </nav>
 
+<!-- TELA DE LOGIN -->
+<div id="login-screen-wrapper">
+  <div class="login-card">
+    <div class="logo-mark">Sistema</div>
+    <h2>GalpãoStock</h2>
+    <div style="font-size: 12px; color: var(--text3); margin-bottom: 24px;">Acesso restrito</div>
+    <input type="email" id="login-email" placeholder="seu@email.com" autocomplete="off">
+    <input type="password" id="login-password" placeholder="Senha">
+    <button class="btn btn-primary btn-login" onclick="doLogin()">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" width="14" height="14"><path d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+      Entrar
+    </button>
+    <div class="login-error" id="login-error">E-mail ou senha inválidos</div>
+  </div>
+</div>
+
 <!-- SIDEBAR OVERLAY (mobile) -->
 <div id="sidebar-overlay" onclick="closeSidebar()"></div>
 
@@ -987,12 +1085,16 @@
         <div class="page-subtitle" id="page-subtitle">Visão geral do estoque</div>
       </div>
     </div>
-    <div class="topbar-right">
-      <button class="btn btn-primary" id="topbar-action-btn" onclick="openAddProduct()">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M12 4v16m8-8H4"></path></svg>
-        Novo Produto
-      </button>
-    </div>
+<div class="topbar-right">
+  <div class="logged-user" id="logged-user-info" style="display: none;">
+    <span id="user-email-display"></span>
+    <button onclick="doLogout()">Sair</button>
+  </div>
+  <button class="btn btn-primary" id="topbar-action-btn" onclick="openAddProduct()">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M12 4v16m8-8H4"></path></svg>
+    Novo Produto
+  </button>
+</div>
   </div>
 
   <div class="content" id="content">
@@ -1539,6 +1641,7 @@
 // ============================================================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBe7lGZ0Afem5R2UvrQL2l2i242naD8690",
@@ -1553,6 +1656,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
+const auth = getAuth(app);
 
 // ============================================================
 // DATA LAYER — Firebase Realtime Database
@@ -2309,6 +2413,84 @@ function renderDashboard() {
 }
 
 // ============================================================
+// LOGIN / LOGOUT
+// ============================================================
+window.doLogin = async function() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errorDiv = document.getElementById('login-error');
+  
+  if (!email || !password) {
+    errorDiv.textContent = 'Preencha e-mail e senha';
+    errorDiv.style.display = 'block';
+    return;
+  }
+  
+  errorDiv.style.display = 'none';
+  
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    // O onAuthStateChanged vai cuidar do resto
+  } catch (err) {
+    console.error(err);
+    errorDiv.textContent = 'E-mail ou senha inválidos';
+    errorDiv.style.display = 'block';
+  }
+};
+
+window.doLogout = async function() {
+  await signOut(auth);
+};
+
+// Monitora estado do login
+onAuthStateChanged(auth, (user) => {
+  const loginScreen = document.getElementById('login-screen-wrapper');
+  const mainApp = document.getElementById('main');
+  const sidebar = document.getElementById('sidebar');
+  const mobileNav = document.getElementById('mobile-nav');
+  const loggedUserDiv = document.getElementById('logged-user-info');
+  const userEmailSpan = document.getElementById('user-email-display');
+  
+  if (user) {
+    // USUÁRIO LOGADO
+    loginScreen.style.display = 'none';
+    mainApp.style.display = 'flex';
+    sidebar.style.display = 'flex';
+    if (mobileNav) mobileNav.style.display = 'block';
+    if (loggedUserDiv) {
+      loggedUserDiv.style.display = 'flex';
+      userEmailSpan.textContent = user.email.split('@')[0];
+    }
+    // Carrega os dados se ainda não carregou
+    if (!window._getDbReady()) {
+      loadFromFirebase();
+    } else {
+      renderDashboard();
+      updateCatDatalist();
+    }
+  } else {
+    // USUÁRIO DESLOGADO
+    loginScreen.style.display = 'flex';
+    mainApp.style.display = 'none';
+    sidebar.style.display = 'none';
+    if (mobileNav) mobileNav.style.display = 'none';
+    if (loggedUserDiv) loggedUserDiv.style.display = 'none';
+    // Limpa campos de login
+    document.getElementById('login-email').value = '';
+    document.getElementById('login-password').value = '';
+    document.getElementById('login-error').style.display = 'none';
+  }
+});
+
+// Força o mainApp começar escondido
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('sidebar').style.display = 'none';
+  const mn = document.getElementById('mobile-nav');
+  if (mn) mn.style.display = 'none';
+});
+
+// ============================================================
 // RENDER MOVIMENTAÇÕES
 // ============================================================
 function renderMovimentacoes() {
@@ -3058,6 +3240,5 @@ window.addEventListener('DOMContentLoaded', () => {
   loadFromFirebase();
 });
 </script>
-
 
 </body></html>
